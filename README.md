@@ -85,11 +85,11 @@ Schema's should be stored in the schemas folder part of your project.
 Using the fluentbuilder we can define a source. The short and simple example below, does the following steps:
 1. Create a string `url` as a baseurl for all subsequent requests
 2. Create a base implementation by converting the string to a HttpStream and set a default response parser being the whole object (this function expects a [JsonPath](https://github.com/json-path/JsonPath) expression to extract the data)
-3. Create a new http stream using the create statement and name it symbols (the name `symbols` will also be appended to the url when executing the request, thus the example below will result in an executed endpoint being: `https://api.exchangerate.host/symbols`)
+3. Create a new http stream using the create statement and name it symbols (the name `symbols` will also be appended to the url when executing the request, thus the example below will result in an executed endpoint being: `https://allratestoday.com/api/compat/exchangerate-host/symbols`)
 ```csharp
 public override Stream[] Streams(JsonElement config)
 {
-    string url = "https://api.exchangerate.host";
+    string url = "https://allratestoday.com/api/compat/exchangerate-host";
     var baseimpl = url.HttpStream().ParseResponseObject("$");
     return new Stream[] { baseimpl.Create("symbols") };
 }
